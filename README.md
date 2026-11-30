@@ -6,18 +6,23 @@
 >
 > **模型 / Model：** Hy4-flash（本插件由 Tencent Hunyuan Hy / hy4flash-free 模型编写）
 >
-> **版本 / Version：** 0.4.0
+> **版本 / Version：** 0.5.0
+
+## 0.5.0 变更
+
+- 新增**设置页**（DSH 设置 → 音乐生成）：默认音源下拉、音源缓存目录、渲染增益、**ffmpeg 路径**四项可视化配置；改完即生效、不重启插件。
+- Config 四字段改为 `.volatile()`：设置表单只投影 volatile 字段，同时支持热更新，避免中断正在渲染的任务。
 
 ## 0.4.0 变更
 
-- 新增 `instruments` 工具：按当前音源查真实音色号（SF2/SF3 phdr 解析），避免照搬 GM 号写错音色
+- 新增 `instruments` 工具：按当前音源查真实音色号（解析 SF2/SF3 phdr），避免照搬 GM 号写错音色
 - 新增 `multitrack` 工具：单音色音源（中国笛/箫/口弦/二胡 CC0 采样）按通道分轨渲染后混音
 - 新增 `finish` 工具：汇总交付物、提交文件卡片、给出输出目录、询问清理中间文件
 - 修复 `forceProgram` 全局误用（曾把 GM 组真实音色号全抹成钢琴）；改为按组配置、GM 组不强制
 - 修复 `defaultSoundfont=auto` 误选单音色音源的回归（auto 优先 GM 多音色音源）；默认改回 `generaluser-gs`
 - 新增 3 个 CC0 中国民乐单音色音源目录；二胡采样本机转换为 SF2（origPitch 修正）
 - 五线谱可另出白底 PNG；谱号按音区自适应
-- 合规：补中国民乐 CC0 采样、构建工具（Polyphone/ sf2utils 不随包分发）等声明
+- 合规：补中国民乐 CC0 采样、构建工具（Polyphone / sf2utils 不随包分发）等声明
 
 ## 安装
 
@@ -48,6 +53,8 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 | `soundfontDir` | `~/.dsh-music-composer/soundfonts` | 音源缓存目录 |
 | `defaultGain` | `0.5` | 渲染总增益 0-2 |
 | `ffmpegPath` | 空 | ffmpeg 可执行文件路径。留空自动探测 PATH 与缓存目录；ffmpeg 不在默认位置时填这里。 |
+
+四个字段均为 `.volatile()`：可在**设置页**直接修改并即时生效（不重启插件），也可写进 profile 配置：
 
 ```yaml
 - id: dsh-music-composer
