@@ -1,0 +1,6 @@
+node_modules/
+_test_*
+_fonttest_*
+*.tgz
+*.log
+.DS_Store
