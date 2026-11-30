@@ -19,11 +19,14 @@
 | └ Bravura 字体 | 1.0 | SIL OFL-1.1（含保留字体名 RFN） | 音乐符号字体，以 base64 woff2 内嵌于生成的 SVG | https://github.com/steinbergmedia/bravura ，字体名 "Bravura" 为 Steinberg 保留，衍生版本不得使用该名称 |
 | jsdom | 31.0.1 | MIT（另有传递依赖，见 npm ls） | Node 下为 VexFlow 提供 DOM | https://github.com/jsdom/jsdom |
 | @napi-rs/canvas | 1.2.1 | MIT（含平台二进制） | 五线谱文字测量（Canvas 后端） | https://github.com/napi-rs/canvas |
+| @resvg/resvg-js | 2.6.2 | MPL-2.0（弱 copyleft，独立库调用） | 五线谱 SVG → 白底 PNG | https://github.com/RazrFalcon/resvg |
 
 > **随包附带的许可证全文**（位于 `licenses/` 目录）：
 > - `licenses/LGPL-2.1-fluidsynth.txt` — libfluidsynth WASM 的 LGPL-2.1 全文
 > - `licenses/LGPL-3.0.txt` — @breezystack/lamejs 的 LGPL-3.0 全文（其条款引用 GPLv3，GPLv3 全文见根目录 `LICENSE`）
 > - `licenses/lamejs-LICENSE.txt` — @breezystack/lamejs 自带的 LAME 授权说明
+>
+> **MPL-2.0 兼容性**：@resvg/resvg-js 采用 MPL-2.0（文件级弱 copyleft）。FSF 确认 MPL-2.0 与 GPL 兼容（https://www.fsf.org/blogs/licensing/mpl-2.0-release ）：整体作品可按 GPL-3.0 分发，但 MPL 许可的文件本身仍保持 MPL 并须随附其源码/修改。本项目中它作为独立 npm 依赖调用，未修改其源码。
 >
 > **OFL 兼容性提示**：Bravura 字体采用 SIL OFL-1.1，FSF 将其列为"自由但与 GPL 不兼容"的许可证。本项目中字体仅作为独立资源随包分发并内嵌于生成的 SVG，并未与本项目代码链接成一个整体；但如果你要再分发含字体的产物，请自行确认 OFL 与你的分发方式相容，并遵守保留字体名条款。LGPL 组件按其许可证提供源码/可重新链接的义务，不因本项目采用 GPL 而免除。
 
