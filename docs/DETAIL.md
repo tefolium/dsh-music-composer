@@ -25,16 +25,27 @@
 
 > 写一段 60 秒的治愈系钢琴曲，C 大调，带一点弦乐铺底，导出 WAV 和 FLAC，顺便给我分音色五线谱。
 
-我会依次调用 `compose` → `render` → `score`，把文件路径交给你。
+标准流程：先用 `instruments` 查当前音源的真实音色号 → `compose` 写谱 → `render` 出音频 → `score` 出谱 → **`finish` 交付**。
+
+## 作品完成后的交付动作（finish）
+
+调用 `finish` 汇总输出目录后，模型会：
+
+1. 用 `present` 把最重要的成品文件（音频 + 谱面）提交为文件卡片，用户可一键打开；
+2. 在回复里给出**输出文件夹的绝对路径**；
+3. 用 `ask_user_question` 询问**是否删除中间文件**（MIDI 源、临时 WAV、分轨片段、score-spec.json 等），由用户决定保留还是清理。
 
 ## 工具一览
 
 | 工具 | 作用 |
 |---|---|
+| `instruments` | 查当前音源的真实音色号/bank/名称（写谱前必查） |
 | `compose` | 乐谱 → .mid |
 | `render` | .mid → .wav → 自选 flac/mp3/ogg |
 | `score` | 乐谱 → 分音色五线谱 .svg（可另出白底 .png） |
 | `soundfont` | 列出/下载音源 |
+| `multitrack` | 单音色音源分轨渲染后混音（中国笛/箫等专用音源各渲各轨） |
+| `finish` | 汇总交付物：提交文件卡片 + 输出文件夹 + 询问清理 |
 | `ffmpeg` | 查看/安装可选 ffmpeg |
 
 ## 许可证
