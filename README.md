@@ -14,14 +14,17 @@
 dsh plugin --profile <你的profile> add <本目录绝对路径>
 ```
 
-重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 五个工具。
+重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 八个工具。
 
 ## 工具
 
+- `_dsh_external_dsh_music_composer_instruments` — 查当前音源的真实音色号（写谱前必查）
 - `_dsh_external_dsh_music_composer_compose` — 乐谱 → .mid
 - `_dsh_external_dsh_music_composer_render` — .mid → .wav → flac/mp3/ogg
-- `_dsh_external_dsh_music_composer_score` — 乐谱 → 分音色五线谱 SVG
+- `_dsh_external_dsh_music_composer_score` — 乐谱 → 分音色五线谱 SVG（可另出白底 PNG）
 - `_dsh_external_dsh_music_composer_soundfont` — 音源列举/下载
+- `_dsh_external_dsh_music_composer_multitrack` — 单音色音源分轨渲染后混音（中国笛箫等专用音源）
+- `_dsh_external_dsh_music_composer_finish` — 汇总交付物：提交文件卡片 + 输出文件夹 + 询问清理
 - `_dsh_external_dsh_music_composer_ffmpeg` — 可选 ffmpeg 状态/安装
 
 ## 配置（插件设置页，或 profile cordis.patch.yml）
