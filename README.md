@@ -24,7 +24,14 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 - `_dsh_external_dsh_music_composer_soundfont` — 音源列举/下载
 - `_dsh_external_dsh_music_composer_ffmpeg` — 可选 ffmpeg 状态/安装
 
-## 配置（profile cordis.patch.yml 或预设）
+## 配置（插件设置页，或 profile cordis.patch.yml）
+
+| 配置项 | 默认 | 说明 |
+|---|---|---|
+| `defaultSoundfont` | `auto` | 音源：`auto`（用缓存里已有的，没有则下载默认）/ `generaluser-gs` / `fluid-r3` / 自定义 .sf2/.sf3 绝对路径。要用其它音源时先 `soundfont` 工具下载。 |
+| `soundfontDir` | `~/.dsh-music-composer/soundfonts` | 音源缓存目录 |
+| `defaultGain` | `0.5` | 渲染总增益 0-2 |
+| `ffmpegPath` | 空 | ffmpeg 可执行文件路径。留空自动探测 PATH 与缓存目录；ffmpeg 不在默认位置时填这里。 |
 
 ```yaml
 - id: dsh-music-composer
@@ -32,7 +39,8 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
   config:
     soundfontDir: 'D:\soundfonts'
     defaultGain: 0.5
-    defaultSoundfont: generaluser-gs
+    defaultSoundfont: auto
+    ffmpegPath: 'D:\tools\ffmpeg\bin\ffmpeg.exe'
 ```
 
 ## 依赖
