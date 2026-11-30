@@ -1,0 +1,46 @@
+{
+  "name": "@local/dsh-music-composer",
+  "version": "1.0.0",
+  "description": "音乐生成插件：需求→乐谱→MIDI→WAV→FLAC/MP3/OGG，含分音色五线谱与可选音源",
+  "author": "双海诗音 in 大肥鱼",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "locale/*.json",
+    "docs/**",
+    "icon.svg",
+    "LICENSE",
+    "licenses/**",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "cordis.patch.yml",
+    "package.json"
+  ],
+  "license": "GPL-3.0-or-later",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/cordis": "*"
+  },
+  "dependencies": {
+    "js-synthesizer": "^1.13.0",
+    "@breezystack/lamejs": "^1.2.7",
+    "@audio/encode-ogg": "^1.3.1",
+    "@audio/encode-flac": "^1.4.3",
+    "vexflow": "^5.10.0",
+    "jsdom": "^31.0.1",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
