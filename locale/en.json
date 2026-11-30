@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Music composer",
+    "description": "Compose from a plain-language request: write MIDI, render to WAV/FLAC/MP3/OGG, and export per-instrument sheet music. GeneralUser GS by default; other soundfonts downloadable on demand.",
+    "detail": "docs/DETAIL.md"
+  }
+}
