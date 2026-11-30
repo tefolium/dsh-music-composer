@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-music-composer
+      name: '@local/dsh-music-composer'
+      config: {}
