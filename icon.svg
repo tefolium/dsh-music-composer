@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2a3a"/>
+  <g stroke="#d9c8a9" stroke-width="2.4" stroke-linecap="round">
+    <line x1="12" y1="16" x2="12" y2="48"/>
+    <line x1="22" y1="16" x2="22" y2="48"/>
+    <line x1="32" y1="16" x2="32" y2="48"/>
+    <line x1="42" y1="16" x2="42" y2="48"/>
+    <line x1="52" y1="16" x2="52" y2="48"/>
+  </g>
+  <g fill="#e8b84b">
+    <ellipse cx="18" cy="34" rx="5" ry="3.6" transform="rotate(-20 18 34)"/>
+    <ellipse cx="38" cy="26" rx="5" ry="3.6" transform="rotate(-20 38 26)"/>
+    <ellipse cx="48" cy="40" rx="5" ry="3.6" transform="rotate(-20 48 40)"/>
+  </g>
+  <g stroke="#e8b84b" stroke-width="2.4" stroke-linecap="round">
+    <line x1="22.5" y1="32.4" x2="22.5" y2="14"/>
+    <line x1="42.5" y1="24.4" x2="42.5" y2="8"/>
+    <line x1="52.5" y1="38.4" x2="52.5" y2="22"/>
+  </g>
+</svg>
