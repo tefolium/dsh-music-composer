@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "音乐生成",
+    "description": "用自然语言描述需求即可作曲：生成 MIDI，渲染成 WAV/FLAC/MP3/OGG，并导出按音色分行的五线谱。默认 GeneralUser GS 音源，可按需下载其它音源。",
+    "detail": "docs/DETAIL.md"
+  }
+}
