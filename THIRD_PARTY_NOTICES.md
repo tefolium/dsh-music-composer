@@ -77,8 +77,16 @@
 
 | 音源 | 授权 | 来源 |
 |---|---|---|
-| GeneralUser GS (SF3) | 自定义宽松授权，允许免费再分发 | https://github.com/mrbumpy409/GeneralUser-GS ；SF3 文件来自 https://github.com/spessasus/SpessaSynth |
+| GeneralUser GS (SF3) | 自定义宽松授权（[License v2.0](https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/documentation/LICENSE.txt)）：允许自由使用、修改与随软件项目提供（含商业）；作者要求不直链其下载文件；内含采样来源部分不确定，商业再分发请自行复核。SF3 为第三方转换/压缩版，授权链以原 License v2.0 为基础 | https://github.com/mrbumpy409/GeneralUser-GS ；SF3 文件来自 https://github.com/spessasus/SpessaSynth |
 | FluidR3 GM (SF3) | Fluid (R3) SoundFont，原作者 Frank Wen，MIT / CC-BY-3.0（依上游，致谢 Frank Wen 与 fluid-soundfont 项目） | https://github.com/pianobooster/fluid-soundfont ；SF3 文件来自 https://github.com/spessasus/SpessaSynth |
+| 中国笛 · 曲笛（Qudi (Raw).sf2，单音色） | **CC0 1.0 Universal** | https://github.com/NeoSoundFonts/pattingthestar-instruments （录制：pattingthestar；SF2 转换：Yingchun Soul） |
+| 中国箫 · 北箫（Beixiao Looped.sf2，单音色） | **CC0 1.0 Universal** | 同上 |
+| 口弦（Kouxian Raw.sf2，单音色） | **CC0 1.0 Universal** | 同上 |
+| 二胡（erhu.sf2，单音色，本机转换生成） | 采样 **CC0 1.0 Universal**；衍生 SF2 授权继承 CC0 | https://github.com/sfzinstruments/aliexpress-erhu （SFZ+WAV 原始采样）；本插件在本机转换为 SF2 并修正 origPitch |
+
+> 上述三个 `cn-*` 音源与二胡均为**单音色 SF2**（整个库只有一件乐器），不能当通用主音源；须用 `multitrack` 工具按通道分组、各组指定自己的音源分轨渲染后混音。
+
+> **构建 / 验证工具的授权说明**：`erhu.sf2` 由 CC0 的 SFZ+WAV 采样在本机转换生成（并修正采样根音 origPitch）。转换/验证阶段可能用到 **Polyphone 2.7.3（GPL-3.0-or-later）** 与 **sf2utils（LGPL-3.0-or-later）**，它们**仅在本机作为独立构建/验证工具运行，不随插件分发、不与输出的 SF2 数据链接**，其 copyleft 不传染输出数据文件。FluidSynth / js-synthesizer 亦仅用于验证。CC0 采样允许自由使用、修改、再分发（含商业），无署名义务。`erhu.sf2` 仅存在于用户本机缓存，不随插件包分发。
 
 > **关于 Arachno SoundFont**：该音源为作者 Maxime Abbey 提供的免费软件，官方文档声明"主要用于私人、非商业用途"，且部分采样来自其他作者、授权不明，**不是可自由再分发的自由许可证**。本项目**不提供其下载链接、不随包分发**；如需使用，请用户自行获取并自行确认授权。
 

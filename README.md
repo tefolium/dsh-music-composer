@@ -5,6 +5,19 @@
 > **作者 / Author：** 双海诗音 in 大肥鱼
 >
 > **模型 / Model：** Hy4-flash（本插件由 Tencent Hunyuan Hy / hy4flash-free 模型编写）
+>
+> **版本 / Version：** 0.4.0
+
+## 0.4.0 变更
+
+- 新增 `instruments` 工具：按当前音源查真实音色号（SF2/SF3 phdr 解析），避免照搬 GM 号写错音色
+- 新增 `multitrack` 工具：单音色音源（中国笛/箫/口弦/二胡 CC0 采样）按通道分轨渲染后混音
+- 新增 `finish` 工具：汇总交付物、提交文件卡片、给出输出目录、询问清理中间文件
+- 修复 `forceProgram` 全局误用（曾把 GM 组真实音色号全抹成钢琴）；改为按组配置、GM 组不强制
+- 修复 `defaultSoundfont=auto` 误选单音色音源的回归（auto 优先 GM 多音色音源）；默认改回 `generaluser-gs`
+- 新增 3 个 CC0 中国民乐单音色音源目录；二胡采样本机转换为 SF2（origPitch 修正）
+- 五线谱可另出白底 PNG；谱号按音区自适应
+- 合规：补中国民乐 CC0 采样、构建工具（Polyphone/ sf2utils 不随包分发）等声明
 
 ## 安装
 
@@ -31,7 +44,7 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 
 | 配置项 | 默认 | 说明 |
 |---|---|---|
-| `defaultSoundfont` | `auto` | 音源：`auto`（用缓存里已有的，没有则下载默认）/ `generaluser-gs` / `fluid-r3` / 自定义 .sf2/.sf3 绝对路径。要用其它音源时先 `soundfont` 工具下载。 |
+| `defaultSoundfont` | `generaluser-gs` | 音源：`generaluser-gs` / `fluid-r3` / `auto`（优先挑缓存中的 GM 多音色音源，绝不误选单音色）/ 自定义 .sf2/.sf3 绝对路径。**单音色音源（曲笛/北箫/口弦/二胡）不能设为主音源**，须用 `multitrack` 分组指定。 |
 | `soundfontDir` | `~/.dsh-music-composer/soundfonts` | 音源缓存目录 |
 | `defaultGain` | `0.5` | 渲染总增益 0-2 |
 | `ffmpegPath` | 空 | ffmpeg 可执行文件路径。留空自动探测 PATH 与缓存目录；ffmpeg 不在默认位置时填这里。 |
@@ -42,7 +55,7 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
   config:
     soundfontDir: 'D:\soundfonts'
     defaultGain: 0.5
-    defaultSoundfont: auto
+    defaultSoundfont: generaluser-gs
     ffmpegPath: 'D:\tools\ffmpeg\bin\ffmpeg.exe'
 ```
 
