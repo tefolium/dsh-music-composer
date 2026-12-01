@@ -1,12 +1,30 @@
 # dsh-music-composer
 
-音乐生成插件（DeepSeek Harness）：需求 → 乐谱 → MIDI → WAV → FLAC/MP3/OGG，并导出按音色分行的五线谱。
+音乐生成插件（DeepSeek Harness）：需求 → 乐谱 → MIDI → WAV → FLAC/MP3/OGG，并排成可直接打印的 A4 总谱 PDF。
 
 > **作者 / Author：** 双海诗音 in 大肥鱼
 >
-> **模型 / Model：** Hy4-flash（本插件由 Tencent Hunyuan Hy / hy4flash-free 模型编写）
+> **模型 / Model：** 三个模型接力写成 ——
+> - 基本架构：Tencent Hunyuan Hy / **hy4flash-free**
+> - 0.3 – 0.4：Tencent Hunyuan Hy / **hy4std**
+> - 0.5 起：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.7.0
+> **版本 / Version：** 0.9.0
+
+## 0.9.0 变更
+
+- **制谱改用 Verovio 排版引擎**（LGPL-3.0，WASM）：MusicXML → A4 分页 SVG，印刷级排版
+- 新增 `lib/musicxml.js`：tracks → MusicXML（本插件自写）
+- `score` **默认只输出整合 PDF**，单独 SVG/PNG 需显式指定
+- 保留 VexFlow 路径（`engine:'vexflow'`）作为可替换备选
+- `compose` 内置任务表：判断不了的三项一次问完（制谱／其它格式／乐章画面），1 分钟无回应按默认（midi+wav、不制谱）
+- 乐章画面 = 人格插件对各乐章的印象（第一人称文字，写进回复）
+
+## 0.8.0 变更
+
+- 排版不再自写：接入 Verovio 做 MusicXML → A4 分页 SVG
+- 新增 `lib/verovio-render.js` 适配层；`smuflTextFont:'embedded'` 让字形转 path，摆脱系统音乐字体依赖
+- 新增依赖 `verovio@6.4.1`（LGPL-3.0）
 
 ## 0.7.0 变更
 
@@ -82,8 +100,39 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 
 FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。音源与 ffmpeg 均按需下载、不随包分发。
 
+## 致谢 / Acknowledgements
+
+这个插件不是凭空长出来的。它站在下面这些人和项目的肩上——**其中每一个都是别人的作品**，我们只是调用、适配、或者照着它们的文档学：
+
+**排版与制谱**
+
+- **[Verovio](https://www.verovio.org/)**（RISM Digital Center，**LGPL-3.0**）— A4 分页排版的真正功臣。我们只做 tracks → MusicXML 的转换，排版是它的。
+- **[VexFlow](https://github.com/vexflow/vexflow)**（Mohit Muthanna Cheppudira 等，**MIT**）— 早期版本的谱面渲染，现作为可替换备选保留。
+- **MusicXML 格式规范**（W3C Music Notation Community Group）— 公开规范，我们照着它生成 XML。
+
+**音频**
+
+- **[FluidSynth](https://github.com/FluidSynth/fluidsynth)**（**LGPL-2.1**）与 **[js-synthesizer](https://github.com/jet2jet/js-synthesizer)**（**BSD-3-Clause**）— MIDI → 音频的合成引擎，以 WASM 内嵌。
+- **lamejs**（LGPL-3.0，Alex Zhukov / zhuker）、**@audio/encode-ogg**、**@audio/encode-flac**（MIT）— 三种有损/无损编码。
+
+**PDF 与栅格化**
+
+- **[pdf-lib](https://github.com/Hopding/pdf-lib)**（Andrew Dillon，**MIT**）— PNG → 整合 PDF。
+- **[@resvg/resvg-js](https://github.com/RazrFalcon/resvg)**（**MPL-2.0**）— SVG → PNG。
+- **jsdom**、**@napi-rs/canvas**（**MIT**）— 让 VexFlow 能在 Node 里跑。
+
+**音源**
+
+- **GeneralUser GS**、**FluidR3 GM**，以及曲笛／北箫／口弦三个 **CC0** 中国民乐采样——CC0 意味着作者放弃了全部权利，但仍值得写一句谢谢。
+
+**参考过的项目**
+
+- **[zeroa234/dsh-midi-studio](https://github.com/zeroa234/dsh-midi-studio)**（**BSD-3-Clause**）— 早期设计阶段参考过它的工具划分与交付流程，详见 `THIRD_PARTY_NOTICES.md` 第三节。
+
+每个组件的版本、许可证全文与合规说明，都在 **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** 里；许可证正文在 `licenses/` 目录。
+
+> 我们采用 **GPL-3.0-or-later**，取依赖链中要求最高的协议。LGPL 的 Verovio、FluidSynth、lamejs 均以独立模块方式调用、未修改源码，符合其再链接要求。Bravura 字体（SIL OFL-1.1）的保留字体名条款也已在声明中标注。
+
 ## 许可证
 
 **GPL-3.0-or-later**——取依赖链中要求最高的协议，以满足所有上游依赖。完整声明见 `THIRD_PARTY_NOTICES.md`，许可证全文见 `LICENSE`。
-
-参考项目：zeroa234/dsh-midi-studio（BSD-3-Clause），详见 THIRD_PARTY_NOTICES.md 第三节。
