@@ -2,8 +2,13 @@
 """
 从 CC0 二胡采样（.wav）构建 SF2（SoundFont 2）音源。
 
-为什么有这个脚本：仓库不随包分发二胡音源（采样体积大且版权归属独立），
-但用户应当能从公开 CC0 采样自行复现出同样的 erhu.sf2。这就是复现步骤。
+【什么时候用得上】
+    只有当你手上**已经有那套二胡采样**（`erhu_<音名><八度>_sus_rrN.wav`）时才用得上。
+    这个脚本不下载采样、也不包含采样——它只把「一批已有的 wav」打包成 SF2。
+    没有采样的话，先去找 CC0 授权的二胡采样包，再来跑它。
+
+为什么有这个脚本：仓库不随包分发二胡音源（采样体积大、版权归属独立），
+但用户应当能从自有采样复现出同样的 erhu.sf2。这就是复现步骤。
 
 用法:
     python tools/build-erhu-sf2.py --src <采样目录> --out erhu.sf2 [--pitch-offset -12]
@@ -14,11 +19,12 @@
 
 --pitch-offset:
     某些采样包的实际音高比文件名标注低八度；此时传 -12 修正 shdr.origPitch。
-    默认 0（按文件名原样）。
+    默认 0（按文件名原样）。不确定就先不传，渲染后测基频再决定。
 
 版权:
     本脚本为 dsh-music-composer 自写代码（GPL-3.0-or-later）。
     SF2 格式规范由 Creative Technology / E-mu Systems 公开，本脚本仅按结构写出原始字节。
+    采样的授权与来源由使用者自行负责（CC0 表示作者放弃全部权利，仍建议核对来源页面）。
 """
 import argparse
 import glob
@@ -27,6 +33,13 @@ import re
 import struct
 import sys
 import wave
+
+# Windows 控制台默认 GBK，中文提示会乱码；有 reconfigure 就切 UTF-8
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 NOTE = {
     'c': 0, 'c#': 1, 'db': 1, 'd': 2, 'd#': 3, 'eb': 3, 'e': 4, 'f': 5,
@@ -157,18 +170,29 @@ def build(src_dir, out_path, pitch_offset=0, preset_name='Erhu Sus', instrument_
 
 
 def main():
-    ap = argparse.ArgumentParser(description='从 CC0 二胡采样构建 SF2 音源')
+    ap = argparse.ArgumentParser(
+        description='从已有的 CC0 二胡采样构建 SF2 音源',
+        epilog='注意：本脚本不下载、也不包含采样。你必须先有那套 erhu_*_sus_rrN.wav 采样。',
+    )
     ap.add_argument('--src', required=True, help='采样目录（含 erhu_*_sus_rrN.wav）')
     ap.add_argument('--out', required=True, help='输出 .sf2 路径')
     ap.add_argument('--pitch-offset', type=int, default=0,
                     help='origPitch 偏移（采样实际音高偏低八度时传 -12），默认 0')
     ap.add_argument('--preset-name', default='Erhu Sus', help='预设名，默认 Erhu Sus')
+    ap.add_argument('--quiet', action='store_true', help='不打印前置说明')
     args = ap.parse_args()
+
+    if not args.quiet:
+        print('说明：本工具把你手上已有的二胡采样打包成 SF2，不下载采样、也不包含采样。')
+        print('      没有采样的话请先获取 CC0 授权的那套 erhu_*_sus_rrN.wav。')
+        print('      音高不确定就先不加 --pitch-offset，渲染后测基频再决定。')
+        print()
 
     if not os.path.isdir(args.src):
         raise SystemExit(f'采样目录不存在: {args.src}')
     n, size = build(args.src, args.out, args.pitch_offset, args.preset_name)
     print(f'写出 {args.out}：{n} 个采样，{size} 字节，origPitch 偏移 {args.pitch_offset:+d}')
+    print('提示：把得到的 .sf2 放进 ~/.dsh-music-composer/soundfonts/，soundfont 工具就能识别。')
 
 
 if __name__ == '__main__':

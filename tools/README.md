@@ -6,7 +6,15 @@
 
 从 CC0 二胡采样构建 SF2 音源（`erhu.sf2`）。
 
+### 什么时候用得上
+
+**只有当你手上已经有那套二胡采样时**（`erhu_<音名><八度>_sus_rrN.wav`）。
+
+这个脚本**不下载采样、也不包含采样**——它只把「一批已有的 wav」打包成 SF2。手上没有采样的话，先去找 CC0 授权的二胡采样包，再来跑它。
+
 仓库不随包分发二胡采样（体积大、版权归属独立），所以这里给的是**复现步骤**而不是产物。
+
+### 用法
 
 ```bash
 python tools/build-erhu-sf2.py \
@@ -16,7 +24,8 @@ python tools/build-erhu-sf2.py \
 ```
 
 - 采样命名约定：`erhu_<音名><八度>_sus_rr<循环号>.wav`（如 `erhu_a4_sus_rr1.wav`）
-- `--pitch-offset -12`：某些采样包实际音高比文件名标注低八度，用它修正 `shdr.origPitch`；按文件名原样则省略
+- `--pitch-offset -12`：某些采样包实际音高比文件名标注低八度，用它修正 `shdr.origPitch`；按文件名原样则省略。**不确定就先不传**，渲染后测基频再决定
+- `--quiet`：跳过前置说明（脚本默认会打印"本工具不下载采样"那段）
 - 输出放哪：插件默认从 `~/.dsh-music-composer/soundfonts/` 读音源，放进去即可被 `soundfont` 工具识别
 
 **许可证**：本脚本为 dsh-music-composer 自写代码（GPL-3.0-or-later）。SF2 格式由 Creative Technology / E-mu Systems 公开，脚本只是按结构写出原始字节，未包含任何第三方实现代码。
