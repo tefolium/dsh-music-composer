@@ -9,7 +9,14 @@
 > - 0.3 – 0.4：Tencent Hunyuan Hy / **hy4std**
 > - 0.5 起：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.4
+> **版本 / Version：** 0.9.5
+
+## 0.9.5 变更
+
+- **谱面文字语言按操作系统语言决定**：中文系统用中文乐器名与曲名，其它系统自动用英文/拼音（Piano / Drums / Erhu / Untitled），不再依赖中文字体
+- 判定链：`LC_ALL` → `LC_MESSAGES` → `LANG` → `LANGUAGE`（全空时用 `Intl.DateTimeFormat().resolvedOptions().locale`）；只有中文分支才做一次字形实测
+- 新增设置项 `scoreTextLang: auto | zh | en`，可显式覆盖
+- VexFlow 备选路径的速度/调号标注也随语言切换（`M.M. = 84` / `Key: C`）
 
 ## 0.9.4 变更
 
@@ -130,6 +137,8 @@ FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。
 - **`movements` 不强制分页**：乐章标题会标出来，但 Verovio 仍按默认规则自动分页，不保证"每个乐章另起一页"。
 - **钢琴不合并大谱表**：每轨一条谱表，钢琴的高低声部会分两条。
 - **拍号固定 4/4**：3/4、6/8 的 MIDI 会被按 4 拍切分。
+- **强制 `scoreTextLang: zh` 但本机无中文字体**：谱面文字会是方块（`auto` 不会走到这条路）。
+- **中文曲名在非中文系统会显示 `Untitled`**：给 `title` 一个英文/拼音名即可避免。
 
 ## 致谢 / Acknowledgements
 
