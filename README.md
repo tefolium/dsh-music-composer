@@ -9,7 +9,12 @@
 > - 0.3 – 0.4：Tencent Hunyuan Hy / **hy4std**
 > - 0.5 起：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.1
+> **版本 / Version：** 0.9.2
+
+## 0.9.2 变更
+
+- `tools/README.md` 补上**踩过的坑**：SF2 名字字段 20 字节、`pdta` 九子块与 EOS、generator 编号（41/43/53）、bag 累积索引、`shdr` 字段布局、音高八度补偿与排查顺序
+- 供自行转换音源的人少走弯路
 
 ## 0.9.1 变更
 
