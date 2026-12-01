@@ -20,6 +20,8 @@
 | jsdom | 31.0.1 | MIT（另有传递依赖，见 npm ls） | Node 下为 VexFlow 提供 DOM | https://github.com/jsdom/jsdom |
 | @napi-rs/canvas | 1.2.1 | MIT（含平台二进制） | 五线谱文字测量（Canvas 后端） | https://github.com/napi-rs/canvas |
 | @resvg/resvg-js | 2.6.2 | MPL-2.0（弱 copyleft，独立库调用） | 五线谱 SVG → 白底 PNG | https://github.com/RazrFalcon/resvg |
+| verovio（npm WASM） | 6.4.1 | LGPL-3.0-only | **专业制谱排版引擎**：MusicXML → A4 分页 SVG | https://www.verovio.org / https://github.com/rism-digital/verovio |
+| pdf-lib | 1.17.1 | MIT | PNG/JPEG → 整合 PDF（纯 JS，无原生依赖） | https://github.com/Hopding/pdf-lib |
 
 > **随包附带的许可证全文**（位于 `licenses/` 目录）：
 > - `licenses/LGPL-2.1-fluidsynth.txt` — libfluidsynth WASM 的 LGPL-2.1 全文
@@ -29,6 +31,10 @@
 > **MPL-2.0 兼容性**：@resvg/resvg-js 采用 MPL-2.0（文件级弱 copyleft）。FSF 确认 MPL-2.0 与 GPL 兼容（https://www.fsf.org/blogs/licensing/mpl-2.0-release ）：整体作品可按 GPL-3.0 分发，但 MPL 许可的文件本身仍保持 MPL 并须随附其源码/修改。本项目中它作为独立 npm 依赖调用，未修改其源码。
 >
 > **OFL 兼容性提示**：Bravura 字体采用 SIL OFL-1.1，FSF 将其列为"自由但与 GPL 不兼容"的许可证。本项目中字体仅作为独立资源随包分发并内嵌于生成的 SVG，并未与本项目代码链接成一个整体；但如果你要再分发含字体的产物，请自行确认 OFL 与你的分发方式相容，并遵守保留字体名条款。LGPL 组件按其许可证提供源码/可重新链接的义务，不因本项目采用 GPL 而免除。
+>
+> **Verovio 的使用方式（LGPL-3.0）**：本项目以 npm 包 `verovio` 的形式调用其 WebAssembly 构建，**未修改其源码**，属 LGPL 允许的动态调用/独立进程式使用。Verovio 由 RISM Digital Center 开发，采用 LGPL-3.0-only。若需其源码，见上方链接；分发本插件的二进制/打包产物时，须一并提供 LGPL 全文（见 `licenses/`），并保留其版权声明。Verovio 输出的 SVG 页脚默认带有 "engraved with Verovio" 署名，这是其默认行为，本项目未做移除。
+>
+> **制谱引擎的可替换性**：本项目同时保留内置 VexFlow 排版路径（`score` 工具的 `engine:'vexflow'`）。Verovio 以独立模块调用、接口清晰，用户可自行替换为其他符合 LGPL/GPL 的排版引擎（如 LilyPond GPL-3.0、MuseScore GPL-2.0）而不影响插件其余部分——这也是选择 LGPL 组件而非 GPL 组件的原因。
 
 ## 二、宿主运行时依赖（由 DSH 提供，不随包分发代码）
 
