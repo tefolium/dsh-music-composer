@@ -9,7 +9,11 @@
 > - 0.3 – 0.4：Tencent Hunyuan Hy / **hy4std**
 > - 0.5 起：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.0
+> **版本 / Version：** 0.9.1
+
+## 0.9.1 变更
+
+- 新增 `tools/build-erhu-sf2.py`：从 CC0 二胡采样复现 `erhu.sf2`（参数化、支持 8/16/24/32-bit 与多声道 WAV）。采样不随包分发，这里给的是复现步骤。
 
 ## 0.9.0 变更
 
