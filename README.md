@@ -6,7 +6,12 @@
 >
 > **模型 / Model：** Hy4-flash（本插件由 Tencent Hunyuan Hy / hy4flash-free 模型编写）
 >
-> **版本 / Version：** 0.5.0
+> **版本 / Version：** 0.6.0
+
+## 0.6.0 变更
+
+- `score` 工具新增 `midi_path` 参数：可直接从 `.mid` 出谱，不必把上千音符嵌进工具参数（与 `tracks` 二选一，`midi_path` 优先）。新增 `max_tracks` 限制谱表数。
+- `smf.js` 新增 `smfToTracks()` / `smfTempoBpm()`：把 MIDI 按通道还原成 tracks 结构，并从 tempo 事件读 BPM。
 
 ## 0.5.0 变更
 
