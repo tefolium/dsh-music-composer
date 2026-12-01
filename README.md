@@ -9,7 +9,18 @@
 > - 0.3 – 0.4：Tencent Hunyuan Hy / **hy4std**
 > - 0.5 起：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.2
+> **版本 / Version：** 0.9.4
+
+## 0.9.4 变更
+
+- `score` 的 `bpm` 参数说明改为 `M.M.=N`（Maelzel 节拍器记号），与谱面实际渲染一致——此前写 `♩=N`，但 sans-serif 没有该字形
+
+## 0.9.3 变更
+
+- `tools/build-erhu-sf2.py` 明确**适用前提**：只有手上已有那套 CC0 二胡采样时才用得上；脚本不下载、不包含采样
+- 运行时打印前置说明（`--quiet` 可关），结尾提示 SF2 应放进 `~/.dsh-music-composer/soundfonts/`
+- 修 Windows 控制台中文乱码：stdout/stderr 切 UTF-8
+- `tools/README.md` 新增「什么时候用得上」小节
 
 ## 0.9.2 变更
 
@@ -71,7 +82,7 @@
 dsh plugin --profile <你的profile> add <本目录绝对路径>
 ```
 
-重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 八个工具。
+重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 九个工具。
 
 ## 工具
 
@@ -82,6 +93,7 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 - `_dsh_external_dsh_music_composer_soundfont` — 音源列举/下载
 - `_dsh_external_dsh_music_composer_multitrack` — 单音色音源分轨渲染后混音（中国笛箫等专用音源）
 - `_dsh_external_dsh_music_composer_finish` — 汇总交付物：提交文件卡片 + 输出文件夹 + 询问清理
+- `_dsh_external_dsh_music_composer_pdf` — PNG/JPEG 或目录 → 整合 PDF
 - `_dsh_external_dsh_music_composer_ffmpeg` — 可选 ffmpeg 状态/安装
 
 ## 配置（插件设置页，或 profile cordis.patch.yml）
@@ -108,6 +120,16 @@ dsh plugin --profile <你的profile> add <本目录绝对路径>
 ## 依赖
 
 FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。音源与 ffmpeg 均按需下载、不随包分发。
+
+## 已知限制
+
+诚实列出来，免得你以为是 bug：
+
+- **同拍和弦按单音记谱**：同一轨在同一拍上的多个音只保留第一个（未生成 `<chord/>`）。单声部旋律不受影响，钢琴式和弦会缺音。
+- **跨小节长音按小节截断**：Verovio 路径没有生成跨小节 `<tie>`，长音会在小节线处断开并留下休止。VexFlow 路径（`engine:'vexflow'`）有 tie。
+- **`movements` 不强制分页**：乐章标题会标出来，但 Verovio 仍按默认规则自动分页，不保证"每个乐章另起一页"。
+- **钢琴不合并大谱表**：每轨一条谱表，钢琴的高低声部会分两条。
+- **拍号固定 4/4**：3/4、6/8 的 MIDI 会被按 4 拍切分。
 
 ## 致谢 / Acknowledgements
 
