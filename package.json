@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-music-composer",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "description": "音乐生成插件：需求→乐谱→MIDI→WAV→FLAC/MP3/OGG，含分音色五线谱与可选音源",
   "author": "双海诗音 in 大肥鱼",
   "type": "module",
