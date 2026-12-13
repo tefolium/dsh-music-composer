@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-music-composer",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "description": "音乐生成插件：需求→乐谱→MIDI→WAV→FLAC/MP3/OGG，含分音色五线谱与可选音源",
   "author": "双海诗音 in 大肥鱼",
   "type": "module",
@@ -27,6 +27,10 @@
     "package.json"
   ],
   "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
