@@ -15,8 +15,13 @@
 > - 0.9.12：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.13：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.14：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.15：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.14
+> **版本 / Version：** 0.9.15
+
+## 0.9.15 变更
+
+- 修 `jianpu` 工具描述里两句绕口/自相矛盾的话（鼓轨 `is_drum` 不支持，改用 `compose`）。无功能改动。
 
 ## 0.9.14 变更
 
