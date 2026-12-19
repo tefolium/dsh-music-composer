@@ -16,8 +16,14 @@
 > - 0.9.13：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.14：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.15：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.16：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.15
+> **版本 / Version：** 0.9.16
+
+## 0.9.16 变更
+
+- **`jianpu` 支持鼓轨**：一行 `Drums|!drum: 36 0 38 0 | ...`——数字直接是 MIDI 打击乐音高（36 底鼓、38 军鼓、42 闭镲、49 吊镲…，0 休止），时值规则与旋律行相同（`_` 减半、`.` 附点、`-` 延长），自动走通道 9（`is_drum`）。这样「非鼓用简谱 + 鼓也写在同一个简谱里」，一份 MIDI 搞定。
+- 音符层面与 `compose` 完全等价：同一段旋律用 `compose` 的 tracks JSON 和 `jianpu` 各生成一次，MIDI **逐字节相同**（实测 113 B vs 113 B，`identical: true`）。
 
 ## 0.9.15 变更
 
@@ -233,7 +239,7 @@ FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。
 
 1. **`spec_path`（推荐）**：把 `{bpm, title, timeSignature?, tpq?, tracks}` 写成 JSON 文件，`compose` 传 `spec_path` 读它，调用参数几乎不占 token。`timeSignature` 必须是对象 `{numerator, denominator}`（如 `{"numerator":3,"denominator":4}`），不是 `"3/4"` 字符串——字符串是工具参数 `time_signature` 的写法。后续 `render` / `score` / `multitrack` 都接受 `midi_path`（`finish` 只收 `output_dir`）。
 2. **自己写 MIDI**：用脚本直接生成标准 MIDI，再走 `render(midi_path)` / `score(midi_path)`。没有工具强制要 `tracks`。
-3. **写简谱**：用 `jianpu` 工具，每行 `声部名|program: 简谱`，一个音只要两三个字符（24 个音 59 字节 vs compose JSON 774 字节）。语法见 0.9.14 变更。
+3. **写简谱**：用 `jianpu` 工具，每行 `声部名|program: 简谱`，一个音只要两三个字符（24 个音 59 字节 vs compose JSON 774 字节）。鼓轨写 `Drums|!drum: 36 0 38 0 | ...`。语法见 0.9.14 / 0.9.16 变更。
 
 自己写 MIDI 时有三条约定，否则谱面会静默走错：
 

@@ -47,7 +47,7 @@
 |---|---|
 | `instruments` | 查当前音源的真实音色号/bank/名称（写谱前必查） |
 | `compose` | 乐谱 → .mid |
-| `jianpu` | 简谱（数字谱）→ .mid（省 token；每行 `声部名\|program: 简谱`） |
+| `jianpu` | 简谱（数字谱）→ .mid（省 token；每行 `声部名\|program: 简谱`，鼓轨 `Drums\|!drum: 36 0 38 0`） |
 | `render` | .mid → .wav → 自选 flac/mp3/ogg |
 | `score` | 乐谱 → 分音色五线谱（默认整合 PDF；可另出 svg/png） |
 | `pdf` | 把一批 PNG/JPEG 按顺序拼成整合 PDF（每图一页） |
