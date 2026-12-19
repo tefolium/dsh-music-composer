@@ -12,8 +12,15 @@
 > - 0.9.9：workbuddy / **hy4flash-free**、DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.10：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.11：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.12：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.11
+> **版本 / Version：** 0.9.12
+
+## 0.9.12 变更
+
+- **曲笛（`cn-qudi` / `Qudi_Raw.sf2`）强度上限 0.5**：曲笛采样整体响度偏大，gain 过高会明显不协调。现在两条路径都受限：`multitrack` 里曲笛组的 `gain` 缺省 0.5、显式传 > 0.5 直接报错（`分组「曲笛」的 gain=0.8 超过曲笛强度上限 0.5`）；`render` 用 `cn-qudi` 音源时总增益缺省也按 0.5、显式 > 0.5 同样报错。
+- **其它音源不受影响**：`multitrack` 组 `gain` 仍缺省 1、`render` 仍用设置里的 `defaultGain`（缺省 0.5），北箫/口弦/二胡/GM 音源均不限制。
+- 判定按音源身份（`cn-qudi` id 或文件名含 `qudi`），不按分组名——把 GM 音源叫「曲笛」不会被误限。
 
 ## 0.9.11 变更
 
@@ -174,7 +181,7 @@ DSH 的插件兼容性门禁（`dsh-app-boot` 的 `evaluatePluginCompatibility`�
 |---|---|---|
 | `defaultSoundfont` | `generaluser-gs` | 音源：`generaluser-gs` / `fluid-r3` / `auto`（优先挑缓存中的 GM 多音色音源，绝不误选单音色）/ 自定义 .sf2/.sf3 绝对路径。**单音色音源（曲笛/北箫/口弦/二胡）不能设为主音源**，须用 `multitrack` 分组指定。 |
 | `soundfontDir` | `~/.dsh-music-composer/soundfonts` | 音源缓存目录 |
-| `defaultGain` | `0.5` | 渲染总增益 0-2 |
+| `defaultGain` | `0.5` | 渲染总增益 0-2；曲笛（`cn-qudi`）不受此设置抬高，固定 0.5 上限 |
 | `ffmpegPath` | 空 | ffmpeg 可执行文件路径。留空自动探测 PATH 与缓存目录；ffmpeg 不在默认位置时填这里。 |
 | `scoreTextLang` | `auto` | 谱面文字语言：`auto`（按操作系统语言）/ `zh`（强制中文）/ `en`（强制英文/拼音）。 |
 
