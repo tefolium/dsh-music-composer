@@ -13,8 +13,21 @@
 > - 0.9.10：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.11：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.12：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.13：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.12
+> **版本 / Version：** 0.9.13
+
+## 0.9.13 变更
+
+- **清理 0.9.9 审计遗留的建议项**（文档 / 错误信息 / 发布物）：
+  - `score` 的 `pdf_path` 描述改准：midi_path 模式缺省=同目录同名 PDF，tracks 模式三选一（`pdf_path`/`svg_path`/`png_path`）至少给一个。
+  - `render` 的 `soundfont` / `gain` 描述不再写死默认值——实际跟设置里的 `defaultSoundfont` / `defaultGain` 走。
+  - `compose` 的 `time_signature` 现在自己做分子/分母校验，错误信息与 `score` 一致且可操作。
+  - `spec_path` 坏 JSON 的报错带上文件路径。
+  - 文档：`score` 的默认交付物从「SVG」改为「整合 PDF」（README、DETAIL 流程图与说明）；`spec_path` 补上 `conductor` / `tempos` / `tracks[].channel` 三个字段，并注明 `conductor:false` 也不会写拍号 FF 58；写明 `compose` 只能写**一个**拍号（多拍号要手写 MIDI）。
+  - README 的「同小节复调压平 N 处」补上另一条实际提示「N 处重叠超出 6 个 voice 上限，已压平」。
+  - `package-lock.json` 版本从 0.9.5 对齐到当前；删除 `assets/icon-180.png`（未入包、无引用）。
+  - DETAIL 复拍子列举补上 6/4、8/8。
 
 ## 0.9.12 变更
 
@@ -168,7 +181,7 @@ DSH 的插件兼容性门禁（`dsh-app-boot` 的 `evaluatePluginCompatibility`�
 - `_dsh_external_dsh_music_composer_instruments` — 查当前音源的真实音色号（写谱前必查）
 - `_dsh_external_dsh_music_composer_compose` — 乐谱 → .mid
 - `_dsh_external_dsh_music_composer_render` — .mid → .wav → flac/mp3/ogg
-- `_dsh_external_dsh_music_composer_score` — 乐谱 → 分音色五线谱 SVG（可另出白底 PNG）
+- `_dsh_external_dsh_music_composer_score` — 乐谱 → 分音色五线谱（默认整合 PDF；可另出 svg/png）
 - `_dsh_external_dsh_music_composer_soundfont` — 音源列举/下载
 - `_dsh_external_dsh_music_composer_multitrack` — 单音色音源分轨渲染后混音（中国笛箫等专用音源）
 - `_dsh_external_dsh_music_composer_finish` — 汇总交付物：提交文件卡片 + 输出文件夹 + 询问清理
@@ -215,7 +228,7 @@ FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。
 - **鼓轨用通道 9，其余每个声部一个独立通道**。`smfToTracks` 按通道聚合；通道合并会丢声部区分，声部名也可能取到 tempo 轨的名字。
 - **每个音符要成对的 noteOn/noteOff**。跨小节长音由谱面自动拆段并画 tie，不用自己拆。
 
-`compose` 现在会把拍号写进 MIDI（缺省 4/4，可用 `time_signature: "3/4"` 指定），所以 `compose → score(midi_path)` 往返不会再把拍号丢掉。`midi_path` 已存在且非空时默认拒绝覆盖，确认要覆盖请传 `overwrite: true`。
+`compose` 现在会把拍号写进 MIDI（缺省 4/4，可用 `time_signature: "3/4"` 指定），所以 `compose → score(midi_path)` 往返不会再把拍号丢掉。`compose` 的目标 `.mid` 已存在且非空时默认拒绝覆盖，确认要覆盖请传 `overwrite: true`。`compose` 只能写**一个**拍号（全曲统一）；要中途换拍号请自己写 MIDI 再走 `score(midi_path)`。`spec_path` 的 JSON 还接受 `conductor: false`（不写指挥轨，此时也不写拍号 FF 58）、`tempos`（多段速度）与每轨 `channel`（显式指定通道）。
 
 ## 拍组（复拍子怎么切符值）
 
@@ -237,7 +250,7 @@ FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。
 
 诚实列出来，免得你以为是 bug：
 
-- **同轨复调超过 6 个 voice 的部分仍被压平**：超过上限的重叠会挤回 voice 1，`score` 输出会报"同小节复调压平 N 处"。真遇到这种情况正确做法是拆轨（每声部独立通道），不是继续加 voice。
+- **同轨复调超过 6 个 voice 的部分仍被压平**：超过上限的重叠会挤回 voice 1，`score` 输出会报「N 处重叠超出 6 个 voice 上限，已压平」/「同小节复调压平 N 处」。真遇到这种情况正确做法是拆轨（每声部独立通道），不是继续加 voice。
 - **跨乐章边界的长音会被截断**：各乐章单独排版，长音不跨乐章接续；被截断的音数与拍数写进 `score` 提示。
 - **乐章首页不印页码**：沿用书籍章首页惯例，纸面页码会跳号（6 → 无号 → 8）；其余页按全曲统一编号。
 - **钢琴不合并大谱表**：每轨一条谱表，钢琴的高低声部会分两条。
