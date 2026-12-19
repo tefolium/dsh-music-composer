@@ -14,8 +14,14 @@
 > - 0.9.11：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.12：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.13：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.14：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.13
+> **版本 / Version：** 0.9.14
+
+## 0.9.14 变更
+
+- **新增 `jianpu` 工具：简谱 → MIDI**（省 token 的写法）——同样的 24 个音，compose 的 tracks JSON 要 774 字节，简谱只要 59 字节（**7.6%**）；上千音符的曲子不用再担心撞单次工具调用的输出上限。每行一条声部：`声部名|program: 简谱`。简谱语法：`1-7` 唱名（1=调号主音，中音区；C 调时 1=C4=60）、`0` 休止、`#4`/`b7` 升降、`'`/`,` 高/低八度（可叠）、默认四分音符、`_` 每条减半（`1_`=八分、`1__`=十六分）、`.` 附点、`-` 延长一拍、`[1 3 5]` 和弦、`|` 小节线。`key` 指定调号（C/G/D/F/Bb…），`time_signature` 写进 MIDI（FF 58），照常 `render` / `score`。
+- 例：`Piano|0: 1 2 3 5 | 6 - 5 - |`；`Bass|32: 1, - 5, - | 1, - - - |`。
 
 ## 0.9.13 变更
 
@@ -180,6 +186,7 @@ DSH 的插件兼容性门禁（`dsh-app-boot` 的 `evaluatePluginCompatibility`�
 
 - `_dsh_external_dsh_music_composer_instruments` — 查当前音源的真实音色号（写谱前必查）
 - `_dsh_external_dsh_music_composer_compose` — 乐谱 → .mid
+- `_dsh_external_dsh_music_composer_jianpu` — 简谱（数字谱）→ .mid（省 token；每行 `声部名|program: 简谱`）
 - `_dsh_external_dsh_music_composer_render` — .mid → .wav → flac/mp3/ogg
 - `_dsh_external_dsh_music_composer_score` — 乐谱 → 分音色五线谱（默认整合 PDF；可另出 svg/png）
 - `_dsh_external_dsh_music_composer_soundfont` — 音源列举/下载
@@ -221,6 +228,7 @@ FluidSynth 以 WASM 随 npm 依赖分发，目标机无需安装引擎/Python。
 
 1. **`spec_path`（推荐）**：把 `{bpm, title, timeSignature?, tpq?, tracks}` 写成 JSON 文件，`compose` 传 `spec_path` 读它，调用参数几乎不占 token。`timeSignature` 必须是对象 `{numerator, denominator}`（如 `{"numerator":3,"denominator":4}`），不是 `"3/4"` 字符串——字符串是工具参数 `time_signature` 的写法。后续 `render` / `score` / `multitrack` 都接受 `midi_path`（`finish` 只收 `output_dir`）。
 2. **自己写 MIDI**：用脚本直接生成标准 MIDI，再走 `render(midi_path)` / `score(midi_path)`。没有工具强制要 `tracks`。
+3. **写简谱**：用 `jianpu` 工具，每行 `声部名|program: 简谱`，一个音只要两三个字符（24 个音 59 字节 vs compose JSON 774 字节）。语法见 0.9.14 变更。
 
 自己写 MIDI 时有三条约定，否则谱面会静默走错：
 
