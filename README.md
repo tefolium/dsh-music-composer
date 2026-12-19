@@ -17,8 +17,15 @@
 > - 0.9.14：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.15：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.16：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.17：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.16
+> **版本 / Version：** 0.9.17
+
+## 0.9.17 变更
+
+- **开工前先问要不要省 token**：`compose` 的开工确认由三项改为四项——④「要不要省 token（用简谱写，不走 compose）」。**一分钟内没回应就默认用 `compose`**；只有用户明确说要省词元/token/币、且没有要求逐音力度（或精细时值、连音线等简谱表达不了的细节）时，才改用 `jianpu` 工具。
+- **简谱模式给的谱子是简谱**：用 `jianpu` 生成时，回复里给用户看的谱子也写成简谱（不以五线谱/JSON 代替）。
+- `jianpu` 工具描述同步写入这两条使用条件（何时用、什么时候不要用）。
 
 ## 0.9.16 变更
 
