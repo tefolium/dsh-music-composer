@@ -18,8 +18,15 @@
 > - 0.9.15：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.16：DeepSeek / **deepseek-v4.1-flash**
 > - 0.9.17：DeepSeek / **deepseek-v4.1-flash**
+> - 0.9.18：DeepSeek / **deepseek-v4.1-flash**
 >
-> **版本 / Version：** 0.9.17
+> **版本 / Version：** 0.9.18
+
+## 0.9.18 变更
+
+- **兼容 DSH 0.4.0-rc.2**：`engines.dsh` 放宽为 `>=0.2.2-rc.5 <0.5.0-0`（`<0.4.0-0` 会拒绝 0.4.x）。已在 0.4.0-rc.2 实测：10 个 `_dsh_external_dsh_music_composer_*` 工具正常注册，`instruments` / `compose` / `score` / `render` 全链路可用。按官方 0.3.0-rc.1 → 0.4.0-rc.2 升级指南逐条核对，本插件用到的工具注册、settings.section 插槽、Cordis 服务键均无变更。
+- **依赖更新**：`@deepseek-ai/dsh-tools` 0.0.1-rc.1 → **0.4.0-rc.2**、`@deepseek-ai/cordis` 4.1.0 → **4.3.0**、`@deepseek-ai/schemastery` 3.19.0 → **3.21.0**、`jsdom` 31.0.1 → **31.3.0**、`@audio/encode-flac` 1.4.3 → **1.4.4**、`@audio/encode-ogg` 1.3.1 → **1.3.2**；`package.json` 范围与 `package-lock.json` 同步。
+- 回归：`t0–t13` 全绿、`t14-qudi-gain` 19/19、`t15-jianpu` 38/38。
 
 ## 0.9.17 变更
 
@@ -186,19 +193,19 @@
 dsh plugin --profile <你的profile> add <本目录绝对路径>
 ```
 
-重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 九个工具。
+重启 Harness，新会话工具列表出现 `_dsh_external_dsh_music_composer_*` 十个工具。
 
 ## 兼容性
 
 | 项 | 声明 | 说明 |
 |---|---|---|
-| `engines.dsh` | `>=0.2.2-rc.5 <0.4.0-0` | 兼容 0.2.2 起的 0.2 线与整个 0.3.x 线；已在 **0.3.0-rc.1** 实测 |
+| `engines.dsh` | `>=0.2.2-rc.5 <0.5.0-0` | 兼容 0.2.2 起的 0.2/0.3/0.4 线；已在 **0.4.0-rc.2** 实测 |
 | `engines.node` | `>=24.22.3` | 0.3.0 起的 Node 基线（DSH 0.3.0 要求 24.22.3 / 26.13.1） |
 | `peerDependencies` | `@deepseek-ai/cordis`、`dsh-tools`、`schemastery` 均为 `*` | DSH 子包的 npm `latest` 标签是冻结值，写死区间反而会在版本切换时误伤；版本门禁交给 `engines.dsh` 单独决定 |
 
 DSH 的插件兼容性门禁（`dsh-app-boot` 的 `evaluatePluginCompatibility`）规则是：**有 `engines.dsh` 就只看它**，没有时才退化看 `peerDependencies` 里 `@deepseek-ai/dsh*` 的范围。本插件从 0.9.11 起显式声明，不再依赖 `*` 兜底。
 
-0.3.0 的关键开发者变更里，与本插件相关的都已核对：工具扩展接口（Native/PTC 注册表）、Cordis 4（`ctx.effect`、`ctx.emit` 聚合抛错）、前端插件包加载形态、`settings.section` 插槽——`lib/` 与 `lib/client.js` 均未需要改动。
+0.3.0 与 0.4.0 的关键开发者变更里，与本插件相关的都已核对：工具扩展接口（Native/PTC 注册表）、Cordis 4（`ctx.effect`、`ctx.emit` 聚合抛错）、前端插件包加载形态、`settings.section` 插槽——`lib/` 与 `lib/client.js` 均未需要改动。
 
 ## 工具
 

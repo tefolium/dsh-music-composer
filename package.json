@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-music-composer",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "description": "音乐生成插件：需求→乐谱→MIDI→WAV→FLAC/MP3/OGG，含分音色五线谱与可选音源",
   "author": "双海诗音 in 大肥鱼",
   "type": "module",
@@ -29,7 +29,7 @@
   "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=24.22.3",
-    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
@@ -51,13 +51,13 @@
     "@deepseek-ai/schemastery": "*"
   },
   "dependencies": {
-    "@audio/encode-flac": "^1.4.3",
-    "@audio/encode-ogg": "^1.3.1",
+    "@audio/encode-flac": "^1.4.4",
+    "@audio/encode-ogg": "^1.3.2",
     "@breezystack/lamejs": "^1.2.7",
     "@napi-rs/canvas": "^1.2.1",
     "@resvg/resvg-js": "^2.6.2",
     "js-synthesizer": "^1.13.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "pdf-lib": "^1.17.1",
     "verovio": "^6.4.1",
     "vexflow": "^5.10.0"
